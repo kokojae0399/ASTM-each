@@ -1,28 +1,51 @@
-:root {
-    --primary-dark: #2C1D11;
-    --primary-medium: #4A3525;
-    --accent-brown: #8C6D53;
-    --bg-ivory: #FDFBF7;
-    --white: #FFFFFF;
-}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>ASTM 규격 백과사전</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <h1 class="logo">📖 ASTM Encyclopedia</h1>
+            <nav class="bookmarks">
+                <a href="#intro" class="bookmark-tab active">개요</a>
+                <a href="#search" class="bookmark-tab">색인</a>
+                <a href="#qna" class="bookmark-tab">문의</a>
+            </nav>
+        </div>
+    </header>
 
-body {
-    background-color: var(--bg-ivory);
-    color: var(--primary-dark);
-    font-family: 'Nanum Gothic', sans-serif;
-    margin: 0;
-    scroll-behavior: smooth;
-}
+    <main>
+        <section id="intro">
+            <h2>ASTM 규격 백과사전</h2>
+            <p>연구원들을 위한 신뢰도 높은 ASTM 표준 규격 열람 및 자동응답 지원 시스템입니다.</p>
+        </section>
 
-header { background: var(--primary-dark); padding: 15px; position: fixed; width: 100%; top: 0; }
-.nav-container { max-width: 1000px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
-.bookmark-tab { color: var(--white); text-decoration: none; padding: 10px; font-weight: bold; }
-.bookmark-tab.active { border-bottom: 3px solid var(--accent-brown); }
+        <section id="search">
+            <h2>규격서 통합 색인</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="규격 번호 입력 (예: D638)">
+                <button onclick="searchStandard()">검색</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </section>
 
-main { max-width: 800px; margin: 120px auto; background: var(--white); padding: 40px; border: 1px solid #ddd; }
-section { padding: 40px 0; border-bottom: 1px dashed #ccc; }
-.chat-container { border: 2px solid var(--primary-dark); height: 300px; display: flex; flex-direction: column; }
-.chat-messages { flex: 1; overflow-y: auto; padding: 10px; }
-.message { padding: 8px; margin: 5px; border-radius: 5px; }
-.bot { background: #eee; }
-.user { background: var(--primary-medium); color: white; align-self: flex-end; }
+        <section id="qna">
+            <h2>자동응답 문의</h2>
+            <div class="chat-container">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot">ASTM 규격 관련 궁금한 점을 질문해주세요.</div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="문의 내용 입력...">
+                    <button onclick="sendMessage()">전송</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
